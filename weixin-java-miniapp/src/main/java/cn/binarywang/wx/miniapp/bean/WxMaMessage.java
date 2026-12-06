@@ -1,6 +1,8 @@
 package cn.binarywang.wx.miniapp.bean;
 
+import cn.binarywang.wx.miniapp.bean.xpay.WxMaXPayGoodsInfo;
 import cn.binarywang.wx.miniapp.bean.xpay.WxMaXPayTeamInfo;
+import cn.binarywang.wx.miniapp.bean.xpay.WxMaXPayWeChatPayInfo;
 import cn.binarywang.wx.miniapp.config.WxMaConfig;
 import cn.binarywang.wx.miniapp.util.crypt.WxMaCryptUtils;
 import cn.binarywang.wx.miniapp.json.WxMaGsonBuilder;
@@ -189,7 +191,7 @@ public class WxMaMessage implements Serializable {
   @XStreamConverter(value = XStreamCDataConverter.class)
   private String revokeInfo;
 
-  @SerializedName("OpenID")
+  @SerializedName(value = "OpenID", alternate = {"OpenId"})
   @XStreamAlias("OpenID")
   @XStreamConverter(value = XStreamCDataConverter.class)
   private String openId;
@@ -212,6 +214,31 @@ public class WxMaMessage implements Serializable {
 
   @XStreamAlias("SubscribeMsgSentEvent")
   private WxMaSubscribeMsgEvent.SubscribeMsgSentEvent subscribeMsgSentEvent;
+
+  /**
+   * 商户订单号.
+   * xpay_goods_deliver_notify
+   */
+  @SerializedName("OutTradeNo")
+  @XStreamAlias("OutTradeNo")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String outTradeNo;
+
+  /**
+   * 微信支付信息.
+   * xpay_goods_deliver_notify
+   */
+  @SerializedName("WeChatPayInfo")
+  @XStreamAlias("WeChatPayInfo")
+  private WxMaXPayWeChatPayInfo weChatPayInfo;
+
+  /**
+   * 道具信息.
+   * xpay_goods_deliver_notify
+   */
+  @SerializedName("GoodsInfo")
+  @XStreamAlias("GoodsInfo")
+  private WxMaXPayGoodsInfo goodsInfo;
 
   // 小程序基本信息
 
@@ -418,6 +445,126 @@ public class WxMaMessage implements Serializable {
   @XStreamAlias("TeamInfo")
   private WxMaXPayTeamInfo teamInfo;
 
+  // xpay_complaint_notify 用户投诉推送字段
+
+  /**
+   * 微信支付交易单号.
+   * xpay_complaint_notify
+   */
+  @SerializedName("TransactionId")
+  @XStreamAlias("TransactionId")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String complaintTransactionId;
+
+  /**
+   * 投诉单号.
+   * xpay_complaint_notify
+   */
+  @SerializedName("ComplaintId")
+  @XStreamAlias("ComplaintId")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String complaintId;
+
+  /**
+   * 投诉详情.
+   * xpay_complaint_notify
+   */
+  @SerializedName("ComplaintDetail")
+  @XStreamAlias("ComplaintDetail")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String complaintDetail;
+
+  /**
+   * 投诉时间，秒级时间戳.
+   * xpay_complaint_notify
+   */
+  @SerializedName("ComplaintTime")
+  @XStreamAlias("ComplaintTime")
+  private Long complaintTime;
+
+  /**
+   * 请求编号.
+   * xpay_complaint_notify
+   */
+  @SerializedName("RequestId")
+  @XStreamAlias("RequestId")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String requestId;
+
+  // xpay_subscribe_ios_refund_query_notify iOS退款查询通知字段
+
+  /**
+   * 问询时间，Unix时间戳.
+   * xpay_subscribe_ios_refund_query_notify
+   */
+  @SerializedName("refund_time")
+  @XStreamAlias("refund_time")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String refundTime;
+
+  /**
+   * 该笔退款的订单时间（退款订单对应的交易时间），Unix时间戳.
+   * xpay_subscribe_ios_refund_query_notify
+   */
+  @SerializedName("order_time")
+  @XStreamAlias("order_time")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String orderTime;
+
+  /**
+   * Apple 支付票据号.
+   * xpay_subscribe_ios_refund_query_notify
+   */
+  @SerializedName("channel_bill")
+  @XStreamAlias("channel_bill")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String channelBill;
+
+  /**
+   * 应用的 Apple bundleid.
+   * xpay_subscribe_ios_refund_query_notify
+   */
+  @SerializedName("bundleid")
+  @XStreamAlias("bundleid")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String bundleid;
+
+  /**
+   * 道具 id.
+   * xpay_subscribe_ios_refund_query_notify
+   */
+  @SerializedName("product_id")
+  @XStreamAlias("product_id")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String xpayProductId;
+
+  /**
+   * 道具/代币数量.
+   * xpay_subscribe_ios_refund_query_notify
+   */
+  @SerializedName("p_count")
+  @XStreamAlias("p_count")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String pCount;
+
+  /**
+   * 用户请求退款的原因.
+   * xpay_subscribe_ios_refund_query_notify
+   */
+  @SerializedName("refund_request_reason")
+  @XStreamAlias("refund_request_reason")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String refundRequestReason;
+
+  /**
+   * 发货状态，0：未发货 1：已发货 2：发货中.
+   * xpay_subscribe_ios_refund_query_notify
+   */
+  @SerializedName("provide_status")
+  @XStreamAlias("provide_status")
+  @XStreamConverter(value = XStreamCDataConverter.class)
+  private String provideStatus;
+
   /**
    * 不要直接使用这个字段，
    * 这个字段只是为了适配 SubscribeMsgPopupEvent SubscribeMsgChangeEvent SubscribeMsgSentEvent
@@ -509,9 +656,36 @@ public class WxMaMessage implements Serializable {
     }
   }
 
+  /**
+   * 从加密字符串转换.
+   *
+   * @param encryptedJson 密文
+   * @param config        配置存储器对象
+   * @param timestamp     时间戳
+   * @param nonce         随机串
+   * @param msgSignature  签名串
+   */
+  public static WxMaMessage fromEncryptedJson(String encryptedJson, WxMaConfig config,
+                                              String timestamp, String nonce, String msgSignature) {
+    WxMaMessage encryptedMessage = fromJson(encryptedJson);
+    String plainText = new WxMaCryptUtils(config).decryptContent(msgSignature, timestamp, nonce,
+      encryptedMessage.getEncrypt());
+    return fromJson(plainText);
+  }
+
   public static WxMaMessage fromEncryptedJson(InputStream inputStream, WxMaConfig config) {
     try {
       return fromEncryptedJson(IOUtils.toString(inputStream, StandardCharsets.UTF_8), config);
+    } catch (IOException e) {
+      throw new WxRuntimeException(e);
+    }
+  }
+
+  public static WxMaMessage fromEncryptedJson(InputStream inputStream, WxMaConfig config,
+                                              String timestamp, String nonce, String msgSignature) {
+    try {
+      return fromEncryptedJson(IOUtils.toString(inputStream, StandardCharsets.UTF_8), config,
+        timestamp, nonce, msgSignature);
     } catch (IOException e) {
       throw new WxRuntimeException(e);
     }

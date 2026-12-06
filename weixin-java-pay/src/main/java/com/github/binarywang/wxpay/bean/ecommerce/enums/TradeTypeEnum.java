@@ -8,6 +8,7 @@ import lombok.Getter;
  */
 @Getter
 @AllArgsConstructor
+@Deprecated
 public enum TradeTypeEnum {
   /**
    * APP

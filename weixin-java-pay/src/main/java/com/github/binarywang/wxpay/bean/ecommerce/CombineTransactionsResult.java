@@ -15,6 +15,7 @@ import java.util.List;
  */
 @Data
 @NoArgsConstructor
+@Deprecated
 public class CombineTransactionsResult implements Serializable {
 
   /**

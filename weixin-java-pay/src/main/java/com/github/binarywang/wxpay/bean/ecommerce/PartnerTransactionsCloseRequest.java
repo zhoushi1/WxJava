@@ -14,6 +14,7 @@ import java.io.Serializable;
  */
 @Data
 @NoArgsConstructor
+@Deprecated
 public class PartnerTransactionsCloseRequest implements Serializable {
 
   private static final long serialVersionUID = -7602636370950088329L;

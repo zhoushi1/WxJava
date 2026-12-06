@@ -8,9 +8,11 @@ import java.io.Serializable;
 
 /**
  * 赠品对应的主品信息
+ * @deprecated 请迁移至 {@link com.binarywang.wxjava.store.bean.order.MainProductInfo}。
  */
 @Data
 @NoArgsConstructor
+@Deprecated
 public class MainProductInfo implements Serializable {
 
   private static final long serialVersionUID = 2024061212345678901L;
@@ -31,7 +33,7 @@ public class MainProductInfo implements Serializable {
    * 商品id
    */
   @JsonProperty("product_id")
-  private Integer productId;
+  private String productId;
 
   /**
    * 主品sku_id

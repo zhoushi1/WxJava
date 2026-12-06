@@ -45,7 +45,15 @@ public class WxCpMessage implements Serializable {
   /**
    * 企业应用的id，整型。企业内部开发，可在应用的设置页面查看；第三方服务商，可通过接口 获取企业授权信息 获取该参数值
    */
-  private Integer agentId;
+  private Long agentId;
+
+  public void setAgentId(long agentId) {
+    this.agentId = Long.valueOf(agentId);
+  }
+
+  public void setAgentId(Long agentId) {
+    this.agentId = agentId;
+  }
   /**
    * 消息类型
    * 文本消息: text
@@ -537,8 +545,12 @@ public class WxCpMessage implements Serializable {
           articleJson.addProperty("description", article.getDescription());
           articleJson.addProperty("url", article.getUrl());
           articleJson.addProperty("picurl", article.getPicUrl());
-          articleJson.addProperty("appid", article.getAppid());
-          articleJson.addProperty("pagepath", article.getPagepath());
+          if (StringUtils.isNotBlank(article.getAppid())) {
+            articleJson.addProperty("appid", article.getAppid());
+          }
+          if (StringUtils.isNotBlank(article.getPagepath())) {
+            articleJson.addProperty("pagepath", article.getPagepath());
+          }
           articleJsonArray.add(articleJson);
         }
         newsJsonObject.add("articles", articleJsonArray);
@@ -611,7 +623,9 @@ public class WxCpMessage implements Serializable {
           if (StringUtils.isNotBlank(this.getSourceDesc())) {
             source.addProperty("desc", this.getSourceDesc());
           }
-          source.addProperty("desc_color", this.getSourceDescColor());
+          if (this.getSourceDescColor() != null) {
+            source.addProperty("desc_color", this.getSourceDescColor());
+          }
           template.add("source", source);
         }
 

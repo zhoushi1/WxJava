@@ -15,6 +15,7 @@ import java.util.List;
  */
 @Data
 @NoArgsConstructor
+@Deprecated
 public class CombineTransactionsRequest implements Serializable {
   private static final long serialVersionUID = -1242741645939606441L;
   /**

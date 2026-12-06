@@ -2,13 +2,15 @@ package me.chanjar.weixin.channel.api.impl;
 
 import static me.chanjar.weixin.channel.constant.WxChannelApiUrlConstants.Basics.GET_ADDRESS_CODE;
 import static me.chanjar.weixin.channel.constant.WxChannelApiUrlConstants.Basics.GET_IMG_URL;
+import static me.chanjar.weixin.channel.constant.WxChannelApiUrlConstants.Basics.GET_SHOP_H5URL;
 import static me.chanjar.weixin.channel.constant.WxChannelApiUrlConstants.Basics.GET_SHOP_INFO;
+import static me.chanjar.weixin.channel.constant.WxChannelApiUrlConstants.Basics.GET_SHOP_QRCODE;
+import static me.chanjar.weixin.channel.constant.WxChannelApiUrlConstants.Basics.GET_SHOP_TAGLINK;
 import static me.chanjar.weixin.channel.constant.WxChannelApiUrlConstants.Basics.IMG_UPLOAD_URL;
 import static me.chanjar.weixin.channel.constant.WxChannelApiUrlConstants.Basics.UPLOAD_QUALIFICATION_FILE;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
 import lombok.extern.slf4j.Slf4j;
 import me.chanjar.weixin.channel.api.WxChannelBasicService;
 import me.chanjar.weixin.channel.bean.address.AddressCodeResponse;
@@ -16,12 +18,16 @@ import me.chanjar.weixin.channel.bean.image.ChannelImageInfo;
 import me.chanjar.weixin.channel.bean.image.ChannelImageResponse;
 import me.chanjar.weixin.channel.bean.image.QualificationFileResponse;
 import me.chanjar.weixin.channel.bean.image.UploadImageResponse;
+import me.chanjar.weixin.channel.bean.shop.ShopH5UrlResponse;
 import me.chanjar.weixin.channel.bean.shop.ShopInfoResponse;
+import me.chanjar.weixin.channel.bean.shop.ShopQrCodeResponse;
+import me.chanjar.weixin.channel.bean.shop.ShopTagLinkResponse;
 import me.chanjar.weixin.channel.executor.ChannelFileUploadRequestExecutor;
 import me.chanjar.weixin.channel.executor.ChannelMediaDownloadRequestExecutor;
 import me.chanjar.weixin.channel.util.ResponseUtils;
 import me.chanjar.weixin.common.error.WxError;
 import me.chanjar.weixin.common.error.WxErrorException;
+import me.chanjar.weixin.common.util.fs.FileUtils;
 import me.chanjar.weixin.common.util.http.RequestExecutor;
 
 /**
@@ -70,12 +76,11 @@ public class WxChannelBasicServiceImpl implements WxChannelBasicService {
 
   @Override
   public ChannelImageResponse getImg(String mediaId) throws WxErrorException {
-    String appId = shopService.getConfig().getAppid();
     ChannelImageResponse rs;
     try {
       String url = GET_IMG_URL + "?media_id=" + mediaId;
       RequestExecutor<ChannelImageResponse, String> executor = ChannelMediaDownloadRequestExecutor.create(shopService,
-        Files.createTempDirectory("wxjava-channel-" + appId).toFile());
+        FileUtils.getTmpDir());
       rs = shopService.execute(executor, url, null);
     } catch (IOException e) {
       throw new WxErrorException(WxError.builder().errorMsg(e.getMessage()).build(), e);
@@ -91,6 +96,25 @@ public class WxChannelBasicServiceImpl implements WxChannelBasicService {
     String reqJson = "{\"addr_code\": " + code + "}";
     String resJson = shopService.post(GET_ADDRESS_CODE, reqJson);
     return ResponseUtils.decode(resJson, AddressCodeResponse.class);
+  }
+
+  @Override
+  public ShopH5UrlResponse getShopH5Url() throws WxErrorException {
+    String resJson = shopService.post(GET_SHOP_H5URL, "{}");
+    return ResponseUtils.decode(resJson, ShopH5UrlResponse.class);
+  }
+
+  @Override
+  public ShopQrCodeResponse getShopQrCode(int qrcodeType) throws WxErrorException {
+    String reqJson = "{\"qrcode_type\":" + qrcodeType + "}";
+    String resJson = shopService.post(GET_SHOP_QRCODE, reqJson);
+    return ResponseUtils.decode(resJson, ShopQrCodeResponse.class);
+  }
+
+  @Override
+  public ShopTagLinkResponse getShopTagLink() throws WxErrorException {
+    String resJson = shopService.post(GET_SHOP_TAGLINK, "{}");
+    return ResponseUtils.decode(resJson, ShopTagLinkResponse.class);
   }
 
 }

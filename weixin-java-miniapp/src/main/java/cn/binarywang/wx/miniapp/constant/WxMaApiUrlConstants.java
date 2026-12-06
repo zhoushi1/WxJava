@@ -301,6 +301,16 @@ public class WxMaApiUrlConstants {
     String QUERY_URLLINK_URL = "https://api.weixin.qq.com/wxa/query_urllink";
   }
 
+  /**
+   * URL Link 二维码快速跳转规则管理.
+   */
+  public interface QrcodeJump {
+    String QRCODE_JUMP_ADD = "https://api.weixin.qq.com/wxaapi/wxaqrcodefast/addcategoryrule";
+    String QRCODE_JUMP_GET = "https://api.weixin.qq.com/wxaapi/wxaqrcodefast/getcategory";
+    String QRCODE_JUMP_GET_LIST = "https://api.weixin.qq.com/wxaapi/wxaqrcodefast/getcategorybypage";
+    String QRCODE_JUMP_DELETE = "https://api.weixin.qq.com/wxaapi/wxaqrcodefast/deletecategoryrule";
+  }
+
   public interface ShortLink {
     String GENERATE_SHORT_LINK_URL = "https://api.weixin.qq.com/wxa/genwxashortlink";
   }
@@ -358,6 +368,15 @@ public class WxMaApiUrlConstants {
 
     /** 发送订阅消息 */
     String SUBSCRIBE_MSG_SEND_URL = "https://api.weixin.qq.com/cgi-bin/message/subscribe/send";
+
+    /** 激活与更新服务卡片 */
+    String SERVICE_NOTIFY_SET_URL = "https://api.weixin.qq.com/wxa/set_user_notify";
+
+    /** 更新服务卡片扩展信息 */
+    String SERVICE_NOTIFY_SET_EXT_URL = "https://api.weixin.qq.com/wxa/set_user_notifyext";
+
+    /** 查询服务卡片状态 */
+    String SERVICE_NOTIFY_GET_URL = "https://api.weixin.qq.com/wxa/get_user_notify";
   }
 
   public interface User {
@@ -366,6 +385,9 @@ public class WxMaApiUrlConstants {
     String GET_PHONE_NUMBER_URL = "https://api.weixin.qq.com/wxa/business/getuserphonenumber";
     /** 多端登录验证接口 */
     String CODE_2_VERIFY_INFO_URL = "https://api.weixin.qq.com/wxa/sec/checkcode2verifyinfo";
+    /** 检查登录态接口 */
+    String CHECK_SESSION_KEY_URL =
+        "https://api.weixin.qq.com/wxa/checksession?openid=%s&signature=%s&sig_method=hmac_sha256";
   }
 
   public interface Ocr {
@@ -381,6 +403,8 @@ public class WxMaApiUrlConstants {
     String FILE_BIZ_LICENSE = "https://api.weixin.qq.com/cv/ocr/bizlicense";
     String COMM = "https://api.weixin.qq.com/cv/ocr/comm?img_url=%s";
     String FILE_COMM = "https://api.weixin.qq.com/cv/ocr/comm";
+    String MENU = "https://api.weixin.qq.com/cv/ocr/menu?img_url=%s";
+    String FILE_MENU = "https://api.weixin.qq.com/cv/ocr/menu";
   }
 
   public interface Product {

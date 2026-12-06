@@ -1,14 +1,22 @@
 package cn.binarywang.wx.miniapp.bean;
 
 import cn.binarywang.wx.miniapp.bean.xpay.WxMaXPayTeamInfo;
+import cn.binarywang.wx.miniapp.constant.WxMaConstants;
+import cn.binarywang.wx.miniapp.config.impl.WxMaDefaultConfigImpl;
+import cn.binarywang.wx.miniapp.util.crypt.WxMaCryptUtils;
 import me.chanjar.weixin.common.api.WxConsts;
+import me.chanjar.weixin.common.error.WxRuntimeException;
+import me.chanjar.weixin.common.util.crypto.SHA1;
 import org.testng.annotations.Test;
 
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.as;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertNotNull;
 
@@ -387,5 +395,253 @@ public class WxMaMessageTest {
     assertEquals(teamInfo.getTeamId(), "team_002");
     assertEquals(teamInfo.getTeamType(), new Integer(1));
     assertEquals(teamInfo.getTeamAction(), new Integer(0));
+  }
+
+  /**
+   * 个人主体虚拟支付发货通知事件 xpay_goods_deliver_notify 测试用例（XML格式）。
+   */
+  @Test
+  public void testXPayGoodsDeliverNotifyFromXml() {
+    String xml = "<xml>\n" +
+      "  <ToUserName><![CDATA[gh_abcdefg]]></ToUserName>\n" +
+      "  <FromUserName><![CDATA[oABCDEFG]]></FromUserName>\n" +
+      "  <CreateTime>1700000000</CreateTime>\n" +
+      "  <MsgType><![CDATA[event]]></MsgType>\n" +
+      "  <Event><![CDATA[xpay_goods_deliver_notify]]></Event>\n" +
+      "  <OpenId><![CDATA[oABCDEFG]]></OpenId>\n" +
+      "  <OutTradeNo><![CDATA[order12345]]></OutTradeNo>\n" +
+      "  <WeChatPayInfo>\n" +
+      "    <MchOrderNo><![CDATA[wx_order_123]]></MchOrderNo>\n" +
+      "  </WeChatPayInfo>\n" +
+      "  <GoodsInfo>\n" +
+      "    <ProductId><![CDATA[product_001]]></ProductId>\n" +
+      "    <Quantity>2</Quantity>\n" +
+      "  </GoodsInfo>\n" +
+      "  <RetryTimes>0</RetryTimes>\n" +
+      "</xml>";
+
+    WxMaMessage msg = WxMaMessage.fromXml(xml);
+
+    checkXPayGoodsDeliverNotifyMessage(msg);
+  }
+
+  /**
+   * 个人主体虚拟支付发货通知事件 xpay_goods_deliver_notify 测试用例（JSON格式）。
+   */
+  @Test
+  public void testXPayGoodsDeliverNotifyFromJson() {
+    String json = "{\n" +
+      "  \"ToUserName\": \"gh_abcdefg\",\n" +
+      "  \"FromUserName\": \"oABCDEFG\",\n" +
+      "  \"CreateTime\": 1700000000,\n" +
+      "  \"MsgType\": \"event\",\n" +
+      "  \"Event\": \"xpay_goods_deliver_notify\",\n" +
+      "  \"OpenId\": \"oABCDEFG\",\n" +
+      "  \"OutTradeNo\": \"order12345\",\n" +
+      "  \"WeChatPayInfo\": {\n" +
+      "    \"MchOrderNo\": \"wx_order_123\"\n" +
+      "  },\n" +
+      "  \"GoodsInfo\": {\n" +
+      "    \"ProductId\": \"product_001\",\n" +
+      "    \"Quantity\": 2\n" +
+      "  },\n" +
+      "  \"RetryTimes\": 0\n" +
+      "}";
+
+    WxMaMessage msg = WxMaMessage.fromJson(json);
+    checkXPayGoodsDeliverNotifyMessage(msg);
+  }
+
+  private void checkXPayGoodsDeliverNotifyMessage(WxMaMessage msg) {
+    assertEquals(msg.getToUser(), "gh_abcdefg");
+    assertEquals(msg.getFromUser(), "oABCDEFG");
+    assertEquals(msg.getCreateTime(), new Integer(1700000000));
+    assertEquals(msg.getMsgType(), WxConsts.XmlMsgType.EVENT);
+    assertEquals(msg.getEvent(), WxMaConstants.XPayNotifyEvent.GOODS_DELIVER);
+    assertEquals(msg.getOpenId(), "oABCDEFG");
+    assertEquals(msg.getOutTradeNo(), "order12345");
+    assertNotNull(msg.getWeChatPayInfo());
+    assertEquals(msg.getWeChatPayInfo().getMchOrderNo(), "wx_order_123");
+    assertNotNull(msg.getGoodsInfo());
+    assertEquals(msg.getGoodsInfo().getProductId(), "product_001");
+    assertEquals(msg.getGoodsInfo().getQuantity(), new Integer(2));
+    assertEquals(msg.getRetryTimes(), new Integer(0));
+  }
+
+  /**
+   * 虚拟支付投诉推送事件 xpay_complaint_notify 测试用例（XML格式）
+   */
+  @Test
+  public void testXPayComplaintNotifyFromXml() {
+    String xml = "<xml>\n" +
+      "  <ToUserName><![CDATA[gh_abcdefg]]></ToUserName>\n" +
+      "  <FromUserName><![CDATA[official_openid]]></FromUserName>\n" +
+      "  <CreateTime>1700000100</CreateTime>\n" +
+      "  <MsgType><![CDATA[event]]></MsgType>\n" +
+      "  <Event><![CDATA[xpay_complaint_notify]]></Event>\n" +
+      "  <OpenId><![CDATA[user_openid_abc]]></OpenId>\n" +
+      "  <WxOrderId><![CDATA[wx_order_cmp_001]]></WxOrderId>\n" +
+      "  <MchOrderId><![CDATA[mch_order_cmp_002]]></MchOrderId>\n" +
+      "  <TransactionId><![CDATA[transaction_cmp_003]]></TransactionId>\n" +
+      "  <ComplaintId><![CDATA[complaint_004]]></ComplaintId>\n" +
+      "  <ComplaintDetail><![CDATA[商品未收到]]></ComplaintDetail>\n" +
+      "  <ComplaintTime>1700000050</ComplaintTime>\n" +
+      "  <RetryTimes>0</RetryTimes>\n" +
+      "  <RequestId><![CDATA[req_005]]></RequestId>\n" +
+      "</xml>";
+
+    WxMaMessage msg = WxMaMessage.fromXml(xml);
+    checkXPayComplaintNotifyMessage(msg);
+  }
+
+  /**
+   * 虚拟支付投诉推送事件 xpay_complaint_notify 测试用例（JSON格式）
+   */
+  @Test
+  public void testXPayComplaintNotifyFromJson() {
+    String json = "{\n" +
+      "  \"ToUserName\": \"gh_abcdefg\",\n" +
+      "  \"FromUserName\": \"official_openid\",\n" +
+      "  \"CreateTime\": 1700000100,\n" +
+      "  \"MsgType\": \"event\",\n" +
+      "  \"Event\": \"xpay_complaint_notify\",\n" +
+      "  \"OpenId\": \"user_openid_abc\",\n" +
+      "  \"WxOrderId\": \"wx_order_cmp_001\",\n" +
+      "  \"MchOrderId\": \"mch_order_cmp_002\",\n" +
+      "  \"TransactionId\": \"transaction_cmp_003\",\n" +
+      "  \"ComplaintId\": \"complaint_004\",\n" +
+      "  \"ComplaintDetail\": \"商品未收到\",\n" +
+      "  \"ComplaintTime\": 1700000050,\n" +
+      "  \"RetryTimes\": 0,\n" +
+      "  \"RequestId\": \"req_005\"\n" +
+      "}";
+
+    WxMaMessage msg = WxMaMessage.fromJson(json);
+    checkXPayComplaintNotifyMessage(msg);
+  }
+
+  private void checkXPayComplaintNotifyMessage(WxMaMessage msg) {
+    assertEquals(msg.getToUser(), "gh_abcdefg");
+    assertEquals(msg.getFromUser(), "official_openid");
+    assertEquals(msg.getCreateTime(), new Integer(1700000100));
+    assertEquals(msg.getMsgType(), WxConsts.XmlMsgType.EVENT);
+    assertEquals(msg.getEvent(), "xpay_complaint_notify");
+    assertEquals(msg.getOpenId(), "user_openid_abc");
+    assertEquals(msg.getWxOrderId(), "wx_order_cmp_001");
+    assertEquals(msg.getMchOrderId(), "mch_order_cmp_002");
+    assertEquals(msg.getComplaintTransactionId(), "transaction_cmp_003");
+    assertEquals(msg.getComplaintId(), "complaint_004");
+    assertEquals(msg.getComplaintDetail(), "商品未收到");
+    assertEquals(msg.getComplaintTime(), new Long(1700000050L));
+    assertEquals(msg.getRetryTimes(), new Integer(0));
+    assertEquals(msg.getRequestId(), "req_005");
+  }
+
+  @Test
+  public void testFromEncryptedJsonWithSignature() {
+    WxMaDefaultConfigImpl config = buildMessagePushConfig();
+    String plainJson = "{\"ToUserName\":\"gh_123456789abc\",\"FromUserName\":\"fromUser\",\"CreateTime\":1710000000,"
+      + "\"MsgType\":\"event\",\"Event\":\"subscribe_msg_popup_event\"}";
+    String encrypt = new WxMaCryptUtils(config).encrypt("1234567890abcdef", plainJson);
+    String timestamp = "1710000000";
+    String nonce = "nonce123";
+    String msgSignature = SHA1.gen(config.getToken(), timestamp, nonce, encrypt);
+    String encryptedJson = "{\"Encrypt\":\"" + encrypt + "\"}";
+
+    WxMaMessage wxMessage = WxMaMessage.fromEncryptedJson(new ByteArrayInputStream(
+      encryptedJson.getBytes(StandardCharsets.UTF_8)), config, timestamp, nonce, msgSignature);
+
+    assertEquals(wxMessage.getToUser(), "gh_123456789abc");
+    assertEquals(wxMessage.getFromUser(), "fromUser");
+    assertEquals(wxMessage.getCreateTime(), new Integer(1710000000));
+    assertEquals(wxMessage.getMsgType(), WxConsts.XmlMsgType.EVENT);
+    assertEquals(wxMessage.getEvent(), "subscribe_msg_popup_event");
+  }
+
+  @Test
+  public void testFromEncryptedJsonWithSignatureInvalidMsgSignature() {
+    WxMaDefaultConfigImpl config = buildMessagePushConfig();
+    String plainJson = "{\"ToUserName\":\"gh_123456789abc\",\"FromUserName\":\"fromUser\"}";
+    String encrypt = new WxMaCryptUtils(config).encrypt("1234567890abcdef", plainJson);
+    String encryptedJson = "{\"Encrypt\":\"" + encrypt + "\"}";
+
+    assertThatThrownBy(() -> WxMaMessage.fromEncryptedJson(encryptedJson, config,
+      "1710000000", "nonce123", "invalidSignature"))
+      .isInstanceOf(WxRuntimeException.class)
+      .hasMessageContaining("加密消息签名校验失败");
+  }
+
+  private WxMaDefaultConfigImpl buildMessagePushConfig() {
+    WxMaDefaultConfigImpl config = new WxMaDefaultConfigImpl();
+    config.setAppid("wx1234567890abcdef");
+    config.setToken("testToken");
+    config.setAesKey("abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG");
+    return config;
+  }
+
+  /**
+   * 虚拟支付 iOS 退款查询通知事件 xpay_subscribe_ios_refund_query_notify 测试用例（XML格式）
+   */
+  @Test
+  public void testXPaySubscribeIosRefundQueryNotifyFromXml() {
+    String xml = "<xml>\n" +
+      "  <ToUserName><![CDATA[gh_abcdefg]]></ToUserName>\n" +
+      "  <FromUserName><![CDATA[oABCDEFG]]></FromUserName>\n" +
+      "  <CreateTime>1700001000</CreateTime>\n" +
+      "  <MsgType><![CDATA[event]]></MsgType>\n" +
+      "  <Event><![CDATA[xpay_subscribe_ios_refund_query_notify]]></Event>\n" +
+      "  <refund_time><![CDATA[1700000900]]></refund_time>\n" +
+      "  <order_time><![CDATA[1699990000]]></order_time>\n" +
+      "  <channel_bill><![CDATA[apple_bill_001]]></channel_bill>\n" +
+      "  <bundleid><![CDATA[com.example.app]]></bundleid>\n" +
+      "  <product_id><![CDATA[product_xyz]]></product_id>\n" +
+      "  <p_count><![CDATA[1]]></p_count>\n" +
+      "  <refund_request_reason><![CDATA[不喜欢]]></refund_request_reason>\n" +
+      "  <provide_status><![CDATA[1]]></provide_status>\n" +
+      "</xml>";
+
+    WxMaMessage msg = WxMaMessage.fromXml(xml);
+    checkXPaySubscribeIosRefundQueryNotifyMessage(msg);
+  }
+
+  /**
+   * 虚拟支付 iOS 退款查询通知事件 xpay_subscribe_ios_refund_query_notify 测试用例（JSON格式）
+   */
+  @Test
+  public void testXPaySubscribeIosRefundQueryNotifyFromJson() {
+    String json = "{\n" +
+      "  \"ToUserName\": \"gh_abcdefg\",\n" +
+      "  \"FromUserName\": \"oABCDEFG\",\n" +
+      "  \"CreateTime\": 1700001000,\n" +
+      "  \"MsgType\": \"event\",\n" +
+      "  \"Event\": \"xpay_subscribe_ios_refund_query_notify\",\n" +
+      "  \"refund_time\": \"1700000900\",\n" +
+      "  \"order_time\": \"1699990000\",\n" +
+      "  \"channel_bill\": \"apple_bill_001\",\n" +
+      "  \"bundleid\": \"com.example.app\",\n" +
+      "  \"product_id\": \"product_xyz\",\n" +
+      "  \"p_count\": \"1\",\n" +
+      "  \"refund_request_reason\": \"不喜欢\",\n" +
+      "  \"provide_status\": \"1\"\n" +
+      "}";
+
+    WxMaMessage msg = WxMaMessage.fromJson(json);
+    checkXPaySubscribeIosRefundQueryNotifyMessage(msg);
+  }
+
+  private void checkXPaySubscribeIosRefundQueryNotifyMessage(WxMaMessage msg) {
+    assertEquals(msg.getToUser(), "gh_abcdefg");
+    assertEquals(msg.getFromUser(), "oABCDEFG");
+    assertEquals(msg.getCreateTime(), new Integer(1700001000));
+    assertEquals(msg.getMsgType(), WxConsts.XmlMsgType.EVENT);
+    assertEquals(msg.getEvent(), WxMaConstants.XPayNotifyEvent.IOS_REFUND_QUERY);
+    assertEquals(msg.getRefundTime(), "1700000900");
+    assertEquals(msg.getOrderTime(), "1699990000");
+    assertEquals(msg.getChannelBill(), "apple_bill_001");
+    assertEquals(msg.getBundleid(), "com.example.app");
+    assertEquals(msg.getXpayProductId(), "product_xyz");
+    assertEquals(msg.getPCount(), "1");
+    assertEquals(msg.getRefundRequestReason(), "不喜欢");
+    assertEquals(msg.getProvideStatus(), "1");
   }
 }

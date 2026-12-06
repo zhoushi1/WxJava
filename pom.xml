@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.github.binarywang</groupId>
   <artifactId>wx-java</artifactId>
-  <version>4.8.2.B</version>
+  <version>4.8.7.B</version>
   <packaging>pom</packaging>
   <name>WxJava - Weixin/Wechat Java SDK</name>
   <description>微信开发Java SDK</description>
@@ -124,20 +124,28 @@
     <module>weixin-java-miniapp</module>
     <module>weixin-java-open</module>
     <module>weixin-java-qidian</module>
+    <module>weixin-java-aispeech</module>
     <module>weixin-java-channel</module>
+    <module>weixin-java-store</module>
     <module>spring-boot-starters</module>
     <module>solon-plugins</module>
+    <module>wx-java-bom</module>
     <!--module>weixin-java-osgi</module-->
   </modules>
 
   <properties>
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
+    <maven.test.skip>true</maven.test.skip>
 
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <httpclient.version>4.5.13</httpclient.version>
-    <httpclient5.version>5.5.2</httpclient5.version>
+    <httpclient5.version>5.6.3</httpclient5.version>
     <jetty.version>9.4.57.v20241219</jetty.version> <!-- 这个不能用10以上的版本，不支持jdk8-->
+    <bouncycastle.version>1.85</bouncycastle.version>
+    <spring-data-redis.version>2.3.3.RELEASE</spring-data-redis.version>
+    <!-- Binding used by log-capture tests against the production SLF4J 1.7 API. -->
+    <logback-slf4j1-test.version>1.2.13</logback-slf4j1-test.version>
   </properties>
   <dependencyManagement>
     <dependencies>
@@ -158,7 +166,7 @@
         <version>4.12.0</version>
         <scope>provided</scope>
       </dependency>
-      <!-- HttpClient 5.x - 默认依赖（推荐使用） -->
+      <!-- HttpClient 5.x - 可选依赖，显式使用 HttpComponents 实现时需要 -->
       <dependency>
         <groupId>org.apache.httpcomponents.client5</groupId>
         <artifactId>httpclient5</artifactId>
@@ -204,7 +212,7 @@
       <dependency>
         <groupId>com.google.guava</groupId>
         <artifactId>guava</artifactId>
-        <version>33.3.1-jre</version>
+        <version>33.7.2-jre</version>
       </dependency>
       <dependency>
         <groupId>com.google.code.gson</groupId>
@@ -219,13 +227,14 @@
         <scope>import</scope>
       </dependency>
 
-      <!-- 测试所用依赖 -->
+      <!-- 仅做版本管理，scope 由各子模块在自身 dependencies 中声明，以避免覆盖下游项目依赖范围 -->
       <dependency>
         <groupId>joda-time</groupId>
         <artifactId>joda-time</artifactId>
         <version>2.10.6</version>
-        <scope>test</scope>
       </dependency>
+
+      <!-- 测试所用依赖 -->
       <dependency>
         <groupId>ch.qos.logback</groupId>
         <artifactId>logback-classic</artifactId>
@@ -320,13 +329,6 @@
         </exclusions>
       </dependency>
       <dependency>
-        <groupId>org.springframework.data</groupId>
-        <artifactId>spring-data-redis</artifactId>
-        <version>2.3.3.RELEASE</version>
-        <optional>true</optional>
-        <scope>provided</scope>
-      </dependency>
-      <dependency>
         <groupId>org.projectlombok</groupId>
         <artifactId>lombok</artifactId>
         <version>1.18.30</version>
@@ -335,7 +337,12 @@
       <dependency>
         <groupId>org.bouncycastle</groupId>
         <artifactId>bcpkix-jdk18on</artifactId>
-        <version>1.80</version>
+        <version>${bouncycastle.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcprov-jdk18on</artifactId>
+        <version>${bouncycastle.version}</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
@@ -421,7 +428,7 @@
           <artifactId>maven-surefire-plugin</artifactId>
           <version>2.17</version>
           <configuration>
-            <skip>true</skip>
+            <skip>${maven.test.skip}</skip>
           </configuration>
         </plugin>
       </plugins>

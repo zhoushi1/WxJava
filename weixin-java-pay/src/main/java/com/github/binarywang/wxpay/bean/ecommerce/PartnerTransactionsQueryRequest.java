@@ -8,6 +8,7 @@ import java.io.Serializable;
 
 @Data
 @NoArgsConstructor
+@Deprecated
 public class PartnerTransactionsQueryRequest implements Serializable {
 
 

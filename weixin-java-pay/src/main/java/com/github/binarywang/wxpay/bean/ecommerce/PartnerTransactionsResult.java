@@ -16,6 +16,7 @@ import java.util.List;
  */
 @Data
 @NoArgsConstructor
+@Deprecated
 public class PartnerTransactionsResult implements Serializable {
   private static final long serialVersionUID = 2371448241965534820L;
 

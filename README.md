@@ -1,154 +1,236 @@
-## WxJava - 微信开发 Java SDK
+<div align="center">
+
+# WxJava - 微信开发 Java SDK
+
+微信服务端 `Java` 开发工具包，覆盖微信支付、公众号、小程序、企业微信、开放平台、视频号、微信小店等全场景。
+
 [![Github](https://img.shields.io/github/stars/binarywang/WxJava?logo=github&style=flat&label=Stars)](https://github.com/binarywang/WxJava)
 [![Gitee](https://gitee.com/binary/weixin-java-tools/badge/star.svg?theme=blue)](https://gitee.com/binary/weixin-java-tools)
 [![GitCode](https://gitcode.com/binary/WxJava/star/badge.svg)](https://gitcode.com/binary/WxJava)
 
 [![GitHub release](https://img.shields.io/github/release/binarywang/WxJava?label=Release)](https://github.com/binarywang/WxJava/releases)
 [![Maven Central](https://img.shields.io/maven-central/v/com.github.binarywang/wx-java?label=Maven)](https://central.sonatype.com/artifact/com.github.binarywang/wx-java/versions)
-[![Build Status](https://img.shields.io/circleci/project/github/binarywang/WxJava/develop.svg?sanitize=true&label=Build)](https://circleci.com/gh/binarywang/WxJava/tree/develop)
-[![使用IntelliJ IDEA开发维护](https://img.shields.io/badge/IntelliJ%20IDEA-支持-blue.svg)](https://www.jetbrains.com/?from=WxJava-weixin-java-tools)
+[![Maven Tests](https://github.com/binarywang/WxJava/actions/workflows/maven-test.yml/badge.svg)](https://github.com/binarywang/WxJava/actions/workflows/maven-test.yml)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![使用IntelliJ IDEA开发维护](https://img.shields.io/badge/IntelliJ%20IDEA-支持-blue.svg)](https://www.jetbrains.com/?from=WxJava-weixin-java-tools)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/binarywang/WxJava)
 
-<div align="center">
-  <a href="https://hellogithub.com/repository/6de6147050c94db4aedfd7098d19f8d8" target="_blank">
-    <img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=6de6147050c94db4aedfd7098d19f8d8&claim_uid=mwKh0tILBfjlezR" alt="Featured｜HelloGitHub" width="250" height="54" />
-  </a>
-  <a href="https://trendshift.io/repositories/12152" target="_blank">
-    <img src="https://trendshift.io/api/badge/repositories/12152" alt="binarywang%2FWxJava | 趋势转变" width="250" height="55" />
-  </a>
+[核心特性](#核心特性) · [模块选型](#模块选型) · [快速开始](#快速开始) · [AI 编程 SKILL](#ai-编程-skill) · [文档与资源](#文档与资源) · [社区交流](#社区交流) · [特别赞助](#特别赞助)
+
 </div>
 
-### 微信 `Java` 开发工具包，支持包括微信支付、开放平台、公众号、企业微信、视频号、小程序等微信功能模块的后端开发。
+---
 
-### 特别赞助
-<div align="center">
-  <table cellspacing="0" cellpadding="0" width="500">
-    <tr>
-      <td align="center" colspan="3">
-        <a href="http://www.ccflow.org/?from=wxjava" target="_blank">
-          <img height="120" src="https://ccfast.cc/AD/ccflow2.png" alt="ccflow">
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center" colspan="2">
-        <a href="https://www.jeequan.com/product/jeepay.html" target="_blank">
-          <img height="120" src="https://jeequan.oss-cn-beijing.aliyuncs.com/jeepay/img/wxjava_jeepay.png" alt="计全支付Jeepay,开源支付系统">
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://www.mall4j.com/cn/?statId=9" target="_blank">
-          <img height="120" src="https://img.mall4j.com/mall.png" alt="Mall4j">
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <a href="http://mp.weixin.qq.com/mp/homepage?__biz=MzI3MzAwMzk4OA==&hid=1&sn=f31af3bf562b116b061c9ab4edf70b61&scene=18#wechat_redirect" target="_blank">
-          <img height="120" src="https://gitee.com/binary/weixin-java-tools/raw/develop/images/qrcodes/mp.png" alt="mp qrcode">
-        </a>
-      </td>
-      <td align="center" style="font-size: 18px; font-weight: bold; vertical-align: middle;">
-        赞助商招募中
-      </td>
-      <td align="center">
-        <a href="https://github.crmeb.net/u/wxjava" target="_blank">
-          <img height="120" src="https://crmebjavamer.oss-cn-beijing.aliyuncs.com/crmebimage/image/2026/01/30/0a71b2b3535d42b187fff977c33faa30mh9gipgeja.png" alt="ad">
-        </a>
-      </td>
-    </tr>
-  </table>
-</div>
+## 特别赞助
 
-### 目录索引
-- [快速开始（3分钟）](#快速开始3分钟)
-- [我该选哪个模块？](#我该选哪个模块)
-- [Maven 引用方式](#maven-引用方式)
-- [最小示例](#最小示例)
-- [重要信息](#重要信息)
-- [其他说明](#其他说明)
-- [版本说明](#版本说明)
-- [应用案例](#应用案例)
-- [特别赞助](#特别赞助)
-- [贡献者列表](#贡献者列表)
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://www.jeequan.com/product/jeepay.html">
+        <img height="72" src="https://jeequan.oss-cn-beijing.aliyuncs.com/jeepay/img/wxjava_jeepay.png" alt="计全支付Jeepay,开源支付系统" />
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.crmeb.net/u/wxjava">
+        <img height="72" src="https://crmebjavamer.oss-cn-beijing.aliyuncs.com/crmebimage/image/2026/01/30/0a71b2b3535d42b187fff977c33faa30mh9gipgeja.png" alt="CRMEB" />
+      </a>
+    </td>
+  </tr>
+</table>
 
-### 快速开始（3分钟）
-1. 根据业务场景选择模块（见下方“我该选哪个模块？”）
-2. 引入 Maven 依赖并选择对应模块
-3. 参考最小示例完成初始化并调用 API
+<p>
+  <a href="https://bewild.ai/?code=COOLOK">
+    <img src="images/banners/wildai-banner.png" alt="WildAI - ChatGPT Plus / Claude Pro 订阅与续费，优惠码 COOLOK 享专属折扣" width="720" />
+  </a>
+</p>
 
-### 我该选哪个模块？
+> 赞助商招募中，欢迎联系合作（联系方式见下方 [社区交流与支持](#社区交流)）。
 
-| 业务场景 | 模块 | artifactId |
+---
+
+## 核心特性
+
+- **全生态微信服务端能力**：覆盖微信公众号、微信小程序、微信支付（V2/V3）、企业微信、开放平台、视频号、微信小店等主流微信业务模块。
+- **主流框架开箱即用**：内置官方 Spring Boot Starters（支持单账号与多账号）和 Solon Plugins，同时提供 [Quarkus 集成指南](docs/QUARKUS_SUPPORT.md) 与 GraalVM Native Image 辅助支持（`weixin-graal`）。
+- **灵活的存储与 HTTP 适配**：支持 Memory、Jedis、RedisTemplate、Redisson 等多配置存储，支持 Apache HttpClient 4.x / 5.x、OkHttp、Jodd-Http 切换。
+- **统一版本管理**：提供 `wx-java-bom` 统一管理多模块依赖版本，基础环境要求 `JDK 8+`。
+- **原生 AI 编程支持**：内置面向 AI 编程智能体的 5 个标准 `SKILL`，辅助模块选型、项目接入、故障排查、接口贡献与升级迁移。
+
+---
+
+## 模块选型
+
+| 业务场景 | 核心模块 (`artifactId`) | Spring Boot Starter（单账号 / 多账号） | Solon Plugin |
+|---|---|---|---|
+| 微信公众号 | `weixin-java-mp` | `wx-java-mp-spring-boot-starter` / `wx-java-mp-multi-spring-boot-starter` | `wx-java-mp-solon-plugin` / `wx-java-mp-multi-solon-plugin` |
+| 微信小程序 | `weixin-java-miniapp` | `wx-java-miniapp-spring-boot-starter` / `wx-java-miniapp-multi-spring-boot-starter` | `wx-java-miniapp-solon-plugin` / `wx-java-miniapp-multi-solon-plugin` |
+| 微信支付（V2/V3） | `weixin-java-pay` | `wx-java-pay-spring-boot-starter` / `wx-java-pay-multi-spring-boot-starter` | `wx-java-pay-solon-plugin` |
+| 企业微信 | `weixin-java-cp` | `wx-java-cp-spring-boot-starter` / `wx-java-cp-multi-spring-boot-starter` / `wx-java-cp-tp-multi-spring-boot-starter` | `wx-java-cp-solon-plugin` / `wx-java-cp-multi-solon-plugin` |
+| 微信开放平台（第三方平台） | `weixin-java-open` | `wx-java-open-spring-boot-starter` / `wx-java-open-multi-spring-boot-starter` | `wx-java-open-solon-plugin` |
+| 微信视频号 | `weixin-java-channel` | `wx-java-channel-spring-boot-starter` / `wx-java-channel-multi-spring-boot-starter` | `wx-java-channel-solon-plugin` / `wx-java-channel-multi-solon-plugin` |
+| 微信小店（独立新模块） | `weixin-java-store` | `wx-java-store-spring-boot-starter` / `wx-java-store-multi-spring-boot-starter` | `wx-java-store-solon-plugin` / `wx-java-store-multi-solon-plugin` |
+
+- **微信小店模块说明**：微信小店已拆分为独立模块 `weixin-java-store`，原有 `weixin-java-channel` 中的小店接口已标记为 `@Deprecated`，迁移方式详见 [微信小店模块迁移指南](docs/WEIXIN_JAVA_STORE_MIGRATION.md)。
+- **移动应用（iOS/Android）接入说明**：客户端登录、分享等能力需集成微信官方移动端 SDK，本项目为服务端 SDK；服务端 OAuth 网页授权可使用 `weixin-java-open`，支付使用 `weixin-java-pay`。`weixin-java-open` 主要用于第三方平台代公众号或小程序进行开发和管理。
+
+<details>
+<summary>展开查看扩展与辅助模块（企点 / 智能对话 / GraalVM / BOM）</summary>
+
+| 场景 / 用途 | `artifactId` | 配套集成 / 说明 |
 |---|---|---|
-| 微信公众号开发 | MP | `weixin-java-mp` |
-| 微信小程序开发 | MiniApp | `weixin-java-miniapp` |
-| 微信支付 | Pay | `weixin-java-pay` |
-| 企业微信 | CP | `weixin-java-cp` |
-| 微信开放平台（第三方平台） | Open | `weixin-java-open` |
-| 视频号 / 微信小店 | Channel | `weixin-java-channel` |
+| 腾讯企点 | `weixin-java-qidian` | 对应 `wx-java-qidian-spring-boot-starter`、`wx-java-qidian-solon-plugin` |
+| 微信智能对话 | `weixin-java-aispeech` | 微信对话开放平台服务端 SDK |
+| GraalVM Native Image | `weixin-graal` | 配合生成 native-image 配置的辅助模块 |
+| 依赖版本管理 | `wx-java-bom` | 统一管理 WxJava 各核心模块与 Starter/Plugin 版本 |
 
-> 移动端（iOS/Android）微信登录、分享等能力仍需集成微信官方客户端 SDK；本项目为服务端 SDK。
+</details>
 
-### 重要信息
-1. [`WxJava` 荣获 `GitCode` 2024年度十大开源社区奖项](https://mp.weixin.qq.com/s/wM_UlMsDm3IZ1CPPDvcvQw)。
-2. 项目合作洽谈请联系微信`binary0000`（在微信里自行搜索并添加好友，请注明来意，如有关于SDK问题需讨论请参考下文入群讨论，不要加此微信）。
-3. **2026-01-03 发布 [【4.8.0正式版】](https://mp.weixin.qq.com/s/mJoFtGc25pXCn3uZRh6Q-w)**！
-5. 贡献源码可以参考视频：[【贡献源码全过程（上集）】](https://mp.weixin.qq.com/s/3xUZSATWwHR_gZZm207h7Q)、[【贡献源码全过程（下集）】](https://mp.weixin.qq.com/s/nyzJwVVoYSJ4hSbwyvTx9A) ，友情提供：[程序员小山与Bug](https://space.bilibili.com/473631007)
-6. 新手重要提示：本项目仅是一个SDK开发工具包，未提供Web实现，建议使用 `maven` 或 `gradle` 引用本项目即可使用本SDK提供的各种功能，详情可参考 **[【Demo项目】](demo.md)** 或本项目中的部分单元测试代码；
-7. 微信开发新手请务必阅读【开发文档】（[Gitee Wiki](https://gitee.com/binary/weixin-java-tools/wikis/Home) 或者 [Github Wiki](https://github.com/binarywang/WxJava/wiki)）的常见问题部分，可以少走很多弯路，节省不少时间。
-8. 技术交流群：想获得QQ群/微信群/钉钉企业群等信息的同学，请使用微信扫描上面的微信公众号二维码关注 `WxJava` 后点击相关菜单即可获取加入方式，同时也可以在微信中搜索 `weixin-java-tools` 或 `WxJava` 后选择正确的公众号进行关注，该公众号会及时通知SDK相关更新信息，并不定期分享微信Java开发相关技术知识；
-9. 钉钉技术交流群：`32206329`（技术交流2群）, `30294972`（技术交流1群，目前已满），`35724728`（通知群，实时通知Github项目变更记录）。
-10. 微信开发新手或者Java开发新手在群内提问或新开Issue提问前，请先阅读[【提问的智慧】](https://github.com/ryanhanwu/How-To-Ask-Questions-The-Smart-Way/blob/master/README-zh_CN.md)，并确保已查阅过 [【开发文档Wiki】](https://github.com/binarywang/WxJava/wiki) ，避免浪费大家的宝贵时间；
-11. 寻求帮助时需贴代码或大长串异常信息的，请利用 http://paste.ubuntu.com 
+---
 
---------------------------------
-### 其他说明
-1. **阅读源码的同学请注意，本SDK为简化代码编译时加入了`lombok`支持，如果不了解`lombok`的话，请先学习下相关知识，比如可以阅读[此文章](https://mp.weixin.qq.com/s/cUc-bUcprycADfNepnSwZQ)；**
-2. 如有新功能需求，发现BUG，或者由于微信官方接口调整导致的代码问题，可以直接在[【Issues】](https://github.com/binarywang/WxJava/issues)页提出issue，便于讨论追踪问题；
-3. 如果需要贡献代码，请务必在提交PR之前先仔细阅读[【代码贡献指南】](CONTRIBUTING.md)，谢谢理解配合；
-4. 目前本`SDK`最新版本要求的`JDK`最低版本是`8`，使用`7`的同学可以使用`WxJava` `3.8.0`及以前版本，而还在使用`JDK`6的用户请参考[【此项目】]( https://github.com/binarywang/weixin-java-tools-for-jdk6) ，而其他更早的JDK版本则需要自己改造实现。
-5. [本项目在开源中国的页面](https://www.oschina.net/p/weixin-java-tools-new)，欢迎大家积极留言评分 🙂
-6. SDK开发文档请查阅 [【开发文档Wiki】](https://github.com/binarywang/WxJava/wiki)，部分文档可能未能及时更新，如有发现，可以及时上报或者自行修改。
-7. **如果本开发工具包对您有所帮助，欢迎对我们的努力进行肯定，可以直接前往[【托管于码云的项目首页】](http://gitee.com/binary/weixin-java-tools)，在页尾部分找到“捐助”按钮进行打赏，多多益善 😄。非常感谢各位打赏和捐助的同学！**
-8. 各个模块的Javadoc可以在线查看：[weixin-java-miniapp](http://binary.ac.cn/weixin-java-miniapp-javadoc/)、[weixin-java-pay](http://binary.ac.cn/weixin-java-pay-javadoc/)、[weixin-java-mp](http://binary.ac.cn/weixin-java-mp-javadoc/)、[weixin-java-common](http://binary.ac.cn/weixin-java-common-javadoc/)、[weixin-java-cp](http://binary.ac.cn/weixin-java-cp-javadoc/)、[weixin-java-open](http://binary.ac.cn/weixin-java-open-javadoc/)
-9. 本SDK项目在以下代码托管网站同步更新:
-* 码云：https://gitee.com/binary/weixin-java-tools
-* GitHub：https://github.com/binarywang/WxJava
+## 快速开始
 
----------------------------------
-### Maven 引用方式
-注意：最新版本（包括测试版）为 [![Maven Central](https://img.shields.io/maven-central/v/com.github.binarywang/wx-java.svg)](https://central.sonatype.com/artifact/com.github.binarywang/wx-java/versions)，以下为最新正式版。
+最新稳定版为 **4.8.0**（[GitHub Releases](https://github.com/binarywang/WxJava/releases) · [![Maven Central](https://img.shields.io/maven-central/v/com.github.binarywang/wx-java.svg)](https://central.sonatype.com/artifact/com.github.binarywang/wx-java/versions)）。
+
+### 1. 引入依赖
+
+#### 方式一：使用 BOM 统一管理版本（推荐，多模块场景）
+
+`wx-java-bom` 从 `4.8.3.B`（正式版 `4.8.4+`）开始提供，导入后各模块与 Starter 无需重复指定版本号：
+
+```xml
+<properties>
+  <wx-java.version>4.8.6.B</wx-java.version>
+</properties>
+
+<dependencyManagement>
+  <dependencies>
+    <dependency>
+      <groupId>com.github.binarywang</groupId>
+      <artifactId>wx-java-bom</artifactId>
+      <version>${wx-java.version}</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
+</dependencyManagement>
+```
+
+之后按需引入核心模块或 Starter 即可：
 
 ```xml
 <dependency>
   <groupId>com.github.binarywang</groupId>
-  <artifactId>（不同模块参考下文）</artifactId>
+  <artifactId>wx-java-mp-spring-boot-starter</artifactId>
+</dependency>
+<dependency>
+  <groupId>com.github.binarywang</groupId>
+  <artifactId>wx-java-pay-spring-boot-starter</artifactId>
+</dependency>
+```
+
+#### 方式二：直接引入单个模块 / Spring Boot Starter
+
+```xml
+<dependency>
+  <groupId>com.github.binarywang</groupId>
+  <artifactId>wx-java-mp-spring-boot-starter</artifactId>
+  <!-- 如不使用 Spring Boot Starter，可替换为对应的核心模块，如 weixin-java-mp -->
   <version>4.8.0</version>
 </dependency>
 ```
 
-  - 微信小程序：`weixin-java-miniapp`   
-  - 微信支付：`weixin-java-pay`
-  - 微信开放平台：`weixin-java-open`   
-  - 微信公众号：`weixin-java-mp`    
-  - 企业微信：`weixin-java-cp`
-  - 微信视频号/微信小店：`weixin-java-channel`
+<details>
+<summary>Gradle（Groovy / Kotlin DSL）引入方式</summary>
 
-**注意**：
-- **移动应用开发**：如果你的移动应用（iOS/Android App）需要接入微信登录、分享等功能：
-  - 微信登录（网页授权）：使用 `weixin-java-open` 模块，在服务端处理 OAuth 授权
-  - 微信支付：使用 `weixin-java-pay` 模块
-  - 客户端集成：需使用微信官方提供的移动端SDK（iOS/Android），本项目为服务端SDK
-- **微信开放平台**（`weixin-java-open`）主要用于第三方平台，代公众号或小程序进行开发和管理
+**Groovy DSL (`build.gradle`)：**
 
+```groovy
+dependencies {
+  implementation platform('com.github.binarywang:wx-java-bom:4.8.6')
+  implementation 'com.github.binarywang:wx-java-mp-spring-boot-starter'
+  implementation 'com.github.binarywang:wx-java-pay-spring-boot-starter'
+}
+```
 
+**Kotlin DSL (`build.gradle.kts`)：**
 
----------------------------------
-### 最小示例
+```kotlin
+dependencies {
+  implementation(platform("com.github.binarywang:wx-java-bom:4.8.0"))
+  implementation("com.github.binarywang:wx-java-mp-spring-boot-starter")
+  implementation("com.github.binarywang:wx-java-pay-spring-boot-starter")
+}
+```
+
+</details>
+
+### 2. 最小示例
+
+<details open>
+<summary>Spring Boot Starter 示例：微信公众号（获取 AccessToken）</summary>
+
+1. 在 `application.yml` 中配置公众号参数：
+
+```yaml
+wx:
+  mp:
+    app-id: your-app-id
+    secret: your-secret
+```
+
+2. 直接注入 `WxMpService` 调用 API：
+
+```java
+@RestController
+@RequiredArgsConstructor
+public class WxMpDemoController {
+  private final WxMpService wxMpService;
+
+  @GetMapping("/mp/token")
+  public String getToken() throws WxErrorException {
+    return wxMpService.getAccessToken();
+  }
+}
+```
+
+</details>
 
 <details>
-<summary>公众号（MP）示例：获取 AccessToken</summary>
+<summary>Spring Boot Starter 示例：微信支付 V3（查询订单）</summary>
+
+1. 在 `application.yml` 中配置商户证书与 V3 密钥（V2 与服务商配置见 [wx-java-pay-spring-boot-starter](spring-boot-starters/wx-java-pay-spring-boot-starter/README.md)）：
+
+```yaml
+wx:
+  pay:
+    appId: your-app-id
+    mchId: your-mch-id
+    apiV3Key: your-api-v3-key
+    certSerialNo: your-cert-serial-no
+    privateKeyPath: classpath:cert/apiclient_key.pem
+    privateCertPath: classpath:cert/apiclient_cert.pem
+```
+
+2. 注入 `WxPayService` 调用 V3 接口：
+
+```java
+@Service
+@RequiredArgsConstructor
+public class WxPayDemoService {
+  private final WxPayService wxPayService;
+
+  public WxPayOrderQueryV3Result queryOrder(String outTradeNo) throws WxPayException {
+    return wxPayService.queryOrderV3(null, outTradeNo);
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>原生 Java 示例：公众号（MP）与小程序（MiniApp）</summary>
+
+**公众号（MP）获取 AccessToken：**
 
 ```java
 WxMpDefaultConfigImpl config = new WxMpDefaultConfigImpl();
@@ -162,10 +244,7 @@ String accessToken = wxMpService.getAccessToken();
 System.out.println(accessToken);
 ```
 
-</details>
-
-<details>
-<summary>小程序（MiniApp）示例：code2Session</summary>
+**小程序（MiniApp）code2Session：**
 
 ```java
 WxMaDefaultConfigImpl config = new WxMaDefaultConfigImpl();
@@ -181,28 +260,124 @@ System.out.println(result.getOpenid());
 
 </details>
 
----------------------------------
-### 版本说明
+---
+
+## AI 编程 SKILL
+
+仓库的 [`skills`](skills) 目录提供面向 WxJava 用户和贡献者的通用 `SKILL`，以 `SKILL.md` 为入口，支持主流 AI 编程智能体直接安装使用。
+
+支持远程安装 SKILL 的智能体，可直接使用自然语言指令安装，例如：
+
+> 安装 https://github.com/binarywang/WxJava/tree/develop/skills/wxjava-integration-guide 中的技能。
+
+可安装的 SKILL 包括：
+
+- [模块选择（wxjava-module-selector）](https://github.com/binarywang/WxJava/tree/develop/skills/wxjava-module-selector)
+- [接入指南（wxjava-integration-guide）](https://github.com/binarywang/WxJava/tree/develop/skills/wxjava-integration-guide)
+- [故障排查（wxjava-troubleshooter）](https://github.com/binarywang/WxJava/tree/develop/skills/wxjava-troubleshooter)
+- [接口贡献（wxjava-api-contributor）](https://github.com/binarywang/WxJava/tree/develop/skills/wxjava-api-contributor)
+- [升级迁移（wxjava-upgrade-guide）](https://github.com/binarywang/WxJava/tree/develop/skills/wxjava-upgrade-guide)
+
+重启或新建智能体会话后，即可按需触发，例如：`使用 wxjava-integration-guide 为我的 Spring Boot 项目接入微信支付。`
 
 <details>
-<summary>点此展开查看</summary>
-  
-1. 本项目定为大约每半年左右发布一次正式版，遇到重大问题需修复会及时提交新版本，欢迎大家随时提交 `Pull Request`；
-2. 每次代码更新都会自动构建出新版本方便及时尝鲜，版本号格式为 `x.x.x-时间戳`;
-3. 发布正式版时，`develop` 分支代码合并进入 `release` 分支），版本号格式为 `X.X.0`（如`2.1.0`，`2.2.0`等）；
-4. 每隔一段时间后，会发布测试版本（如`3.6.8.B`，即尾号不为0，并添加B，以区别于正式版），代码仅存在于 `develop` 分支中；
-5. 目前最新版本号为 [![Maven Central](https://img.shields.io/maven-central/v/com.github.binarywang/wx-java.svg)](http://mvnrepository.com/artifact/com.github.binarywang/wx-java) ，也可以通过访问以下链接分别查看各个模块最新的版本： 
-[【微信支付】](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-pay/versions) 、[【小程序】](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-miniapp/versions) 、[【公众号】](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-mp/versions) 、[【企业微信】](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-cp/versions)、[【开放平台】](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-open/versions)、[【视频号】](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-channel/versions)
+<summary>不支持远程安装？查看本地复制安装方式</summary>
 
+可将所需的 `skills/wxjava-*` 目录复制到智能体的 SKILL 目录或工作区配置目录（具体目录请以其官方文档为准）。以 Codex 为例：
+
+```shell
+git clone https://github.com/binarywang/WxJava.git
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+cp -R WxJava/skills/wxjava-* "${CODEX_HOME:-$HOME/.codex}/skills/"
+```
+
+如果已在本仓库根目录，可直接执行：
+
+```shell
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+cp -R skills/wxjava-* "${CODEX_HOME:-$HOME/.codex}/skills/"
+```
 
 </details>
 
-----------------------------------
-### 应用案例
+---
+
+## 文档与资源
+
+### 核心文档与 Demo
+- **开发文档 Wiki**：[GitHub Wiki](https://github.com/binarywang/WxJava/wiki) / [Gitee Wiki](https://gitee.com/binary/weixin-java-tools/wikis/Home)（部分文档可能未能及时更新，欢迎上报或自行修正）
+- **Demo 项目参考**：[Demo 项目列表](demo.md)（本项目仅提供服务端 SDK，未包含 Web 实现，可参考 Demo 或模块单元测试快速上手）
+- **AI 文档问答**：[DeepWiki](https://deepwiki.com/binarywang/WxJava)
+
+### 专题指南（`docs/`）
+- [微信小店模块迁移指南（channel → store）](docs/WEIXIN_JAVA_STORE_MIGRATION.md)
+- [HttpClient 4.x / 5.x 升级与切换指南](docs/HTTPCLIENT_UPGRADE_GUIDE.md)
+- [微信支付新版商家转账接入指南](docs/NEW_TRANSFER_API_USAGE.md)
+- [Quarkus 集成支持](docs/QUARKUS_SUPPORT.md)
+- [Spring Boot 多租户 / 多账号模式说明](spring-boot-starters/MULTI_TENANT_MODE_IMPROVEMENT.md)
+- [企业微信会话存档安全用法](docs/CP_MSG_AUDIT_SDK_SAFE_USAGE.md)
+
+### 在线 Javadoc
+- [weixin-java-miniapp](http://binary.ac.cn/weixin-java-miniapp-javadoc/) · [weixin-java-pay](http://binary.ac.cn/weixin-java-pay-javadoc/) · [weixin-java-mp](http://binary.ac.cn/weixin-java-mp-javadoc/) · [weixin-java-common](http://binary.ac.cn/weixin-java-common-javadoc/) · [weixin-java-cp](http://binary.ac.cn/weixin-java-cp-javadoc/) · [weixin-java-open](http://binary.ac.cn/weixin-java-open-javadoc/)
+
+### 环境与源码说明
+- **JDK 版本要求**：最新版本最低要求 `JDK 8`；使用 `JDK 7` 请选择 `3.8.0` 及以前版本；`JDK 6` 用户请参考 [weixin-java-tools-for-jdk6](https://github.com/binarywang/weixin-java-tools-for-jdk6)。
+- **源码编译依赖**：为简化实体类代码，本 SDK 使用了 `Lombok`；阅读或调试源码前不了解的同学可先阅读 [Lombok 介绍文章](https://mp.weixin.qq.com/s/cUc-bUcprycADfNepnSwZQ)。
+
+---
+
+## 版本与发布说明
+
+<details>
+<summary>点此展开查看版本发布规则与各模块最新版本</summary>
+
+1. 正式版按需不定期发布（如 `4.1.0`～`4.8.0`），发布时将 `develop` 分支合并至 `release` 分支并打正式版本号（`X.Y.Z`）；遇到重大问题修复会及时发布新版本，欢迎提交 PR。
+2. 测试版版本号带 `.B` 后缀（如 `4.8.6.B`），对应 `develop` 分支中的开发版本。
+3. 普通 `develop` 提交仅执行测试，不自动发布；需要提前验证修复时，维护者可在 GitHub Actions 手动发布 `x.x.x-时间戳` 版本。
+4. 总包最新版本为 [![Maven Central](https://img.shields.io/maven-central/v/com.github.binarywang/wx-java.svg)](https://central.sonatype.com/artifact/com.github.binarywang/wx-java/versions)，也可直接查看各主要模块的 Central 仓库版本：
+   - [微信支付（pay）](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-pay/versions) · [小程序（miniapp）](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-miniapp/versions) · [公众号（mp）](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-mp/versions) · [企业微信（cp）](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-cp/versions) · [开放平台（open）](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-open/versions) · [视频号（channel）](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-channel/versions) · [微信小店（store）](https://central.sonatype.com/artifact/com.github.binarywang/weixin-java-store/versions) · [BOM（wx-java-bom）](https://central.sonatype.com/artifact/com.github.binarywang/wx-java-bom/versions)
+
+</details>
+
+### 小程序解密与 Bouncy Castle 依赖迁移
+
+- `weixin-java-miniapp` 已移除公开方法 `WxMaCryptUtils.decryptAnotherWay`。解密微信小程序标准会话数据时，使用 `WxMaCryptUtils.decrypt(sessionKey, encryptedData, ivStr)`。旧方法会将密钥补零至 16 字节的整数倍，并按 AES 的 16 字节分组处理 PKCS#7 填充。`decrypt` 使用原始 AES 密钥和微信的 32 字节填充规则。若业务依赖旧方法的补零或填充行为，应在应用侧保留等价实现，并用历史密文验证。
+- `weixin-java-miniapp`、`weixin-java-pay`、`weixin-java-channel` 和 `weixin-java-store` 不再传递引入 Bouncy Castle。应用直接使用 BC API 时，请显式声明需要的 `org.bouncycastle` 依赖。若应用原先依赖 WxJava 注册名为 `BC` 的 JCA Provider，请改为在应用初始化时注册。
+
+---
+
+## 社区交流
+
+### 公众号与技术交流群
+想获取 QQ 群 / 微信群 / 钉钉企业群加入方式，或接收版本更新通知与微信开发技术文章，请扫码关注 `WxJava` 公众号（也可在微信中搜索 `weixin-java-tools` 或 `WxJava`）：
+
+<a href="https://mp.weixin.qq.com/mp/homepage?__biz=MzI3MzAwMzk4OA==&hid=1&sn=f31af3bf562b116b061c9ab4edf70b61&scene=18#wechat_redirect">
+  <img src="images/qrcodes/mp.png" alt="WxJava 公众号二维码" width="200" />
+</a>
+
+- **钉钉技术交流群**：`32206329`（技术交流 2 群）、`30294972`（技术交流 1 群，已满）、`35724728`（通知群，实时同步 GitHub 变更记录）。
+
+### 提问与反馈
+- 有新功能需求、发现 BUG 或微信官方接口变更，欢迎在 [GitHub Issues](https://github.com/binarywang/WxJava/issues) 提交反馈。
+- 提问前请先查阅 [开发文档 Wiki](https://github.com/binarywang/WxJava/wiki) 的常见问题部分，并参考 [提问的智慧](https://github.com/ryanhanwu/How-To-Ask-Questions-The-Smart-Way/blob/master/README-zh_CN.md)；粘贴大段代码或异常堆栈时建议使用 Issue 代码块折叠（`<details>`）或 GitHub Gist。
+
+### 参与贡献
+- 提交 PR 前请务必先阅读 [代码贡献指南](CONTRIBUTING.md)。
+- 贡献源码视频教程（友情提供：[程序员小山与Bug](https://space.bilibili.com/473631007)）：[贡献源码全过程（上集）](https://mp.weixin.qq.com/s/3xUZSATWwHR_gZZm207h7Q)、[贡献源码全过程（下集）](https://mp.weixin.qq.com/s/nyzJwVVoYSJ4hSbwyvTx9A)。
+
+### 商务合作、赞赏与代码托管
+- **项目合作洽谈**：请联系微信 `binary0000`（搜索添加并注明来意；SDK 技术问题请通过社区群或 Issue 讨论，请勿加此微信）。
+- **赞赏与评分**：如果本项目对您有帮助，欢迎前往 [Gitee 项目首页](https://gitee.com/binary/weixin-java-tools) 页尾点击“捐助”进行打赏，或在 [开源中国页面](https://www.oschina.net/p/weixin-java-tools-new) 留言评分 🙂。
+- **同步托管仓库**：[GitHub](https://github.com/binarywang/WxJava) · [Gitee 码云](https://gitee.com/binary/weixin-java-tools) · [GitCode](https://gitcode.com/binary/WxJava)
+
+---
+
+## 应用案例
+
 完整案例登记列表，请[【访问这里】](https://github.com/binarywang/WxJava/issues/729)查看，欢迎登记更多的案例。
 
 <details>
-<summary>以下为节选的部分案例， 点此展开查看</summary>
+<summary>以下为节选的部分案例，点此展开查看</summary>
 
 #### 开源项目：
 - 基于微信公众号的签到、抽奖、发送弹幕程序：https://github.com/workcheng/weiya
@@ -230,7 +405,7 @@ System.out.println(result.getOpenid());
 - 维沃吼吼
 - 王朝社区（比亚迪新能源社区）
 - 极吼吼手机上门回收换新
-- 未来信封 
+- 未来信封
 - 5G惠享
 - 生菜wordpress转小程序
 - 丽日购
@@ -267,13 +442,29 @@ System.out.println(result.getOpenid());
 
 </details>
 
-----------------------------------
-### 贡献者列表
-特别感谢参与贡献的所有同学，所有贡献者列表请在[此处](https://github.com/binarywang/WxJava/graphs/contributors)查看，欢迎大家继续踊跃贡献代码！
+---
+
+## 贡献者与社区荣誉
+
+- [`WxJava` 荣获 `GitCode` 2024 年度十大开源社区奖项](https://mp.weixin.qq.com/s/wM_UlMsDm3IZ1CPPDvcvQw)
+- 所有贡献者列表请在[此处](https://github.com/binarywang/WxJava/graphs/contributors)查看，感谢每一份 PR 与反馈！
 
 <a href="https://github.com/binarywang/WxJava/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=binarywang/WxJava" />
 </a>
 
+<p>
+  <a href="https://hellogithub.com/repository/6de6147050c94db4aedfd7098d19f8d8"><img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=6de6147050c94db4aedfd7098d19f8d8&claim_uid=mwKh0tILBfjlezR" alt="Featured｜HelloGitHub" width="250" height="55" /></a>
+  <a href="https://trendshift.io/repositories/12152"><img src="https://trendshift.io/api/badge/repositories/12152" alt="binarywang/WxJava | 趋势转变" width="250" height="55" /></a>
+  <a href="https://www.star-history.com/binarywang/wxjava"><img src="https://api.star-history.com/badge?repo=binarywang/WxJava" alt="Star History" width="250" height="55" /></a>
+</p>
+
 ### GitHub Stargazers over time
-[![Star History Chart](https://api.star-history.com/svg?repos=binarywang/WxJava&type=Date)](https://star-history.com/#binarywang/WxJava&Date)
+
+<a href="https://www.star-history.com/?repos=binarywang%2FWxJava&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=binarywang/WxJava&type=date&theme=dark&legend=top-left&sealed_token=OP4kucyxzW7JGPofQJzItoAcfUD3qaphFu3Ep_dTal_VwcvtSLVGMA_T-1emtwK6w0g5eKVdfZyfBBVYlcFqvLR9Ehk4P3uoD5yH44HUIT2zjvnNTIYhUA" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=binarywang/WxJava&type=date&legend=top-left&sealed_token=OP4kucyxzW7JGPofQJzItoAcfUD3qaphFu3Ep_dTal_VwcvtSLVGMA_T-1emtwK6w0g5eKVdfZyfBBVYlcFqvLR9Ehk4P3uoD5yH44HUIT2zjvnNTIYhUA" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=binarywang/WxJava&type=date&legend=top-left&sealed_token=OP4kucyxzW7JGPofQJzItoAcfUD3qaphFu3Ep_dTal_VwcvtSLVGMA_T-1emtwK6w0g5eKVdfZyfBBVYlcFqvLR9Ehk4P3uoD5yH44HUIT2zjvnNTIYhUA" />
+  </picture>
+</a>

@@ -13,6 +13,7 @@ import java.io.Serializable;
  */
 @Data
 @NoArgsConstructor
+@Deprecated
 public class CombineTransactionsNotifyResult implements Serializable {
 
   private static final long serialVersionUID = -4710926828683593250L;

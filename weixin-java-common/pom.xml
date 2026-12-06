@@ -6,7 +6,7 @@
   <parent>
     <groupId>com.github.binarywang</groupId>
     <artifactId>wx-java</artifactId>
-    <version>4.8.2.B</version>
+    <version>4.8.7.B</version>
   </parent>
 
   <artifactId>weixin-java-common</artifactId>
@@ -24,17 +24,17 @@
       <artifactId>okhttp</artifactId>
       <scope>provided</scope>
     </dependency>
-    <!-- HttpClient 5.x - 默认依赖（推荐使用） -->
+    <!-- HttpClient 5.x - 可选依赖，显式使用 HttpComponents 实现时需要 -->
     <dependency>
       <groupId>org.apache.httpcomponents.client5</groupId>
       <artifactId>httpclient5</artifactId>
+      <scope>provided</scope>
     </dependency>
 
     <!-- HttpClient 4.x - 默认依赖（为了保持向后兼容） -->
     <dependency>
       <groupId>org.apache.httpcomponents</groupId>
       <artifactId>httpclient</artifactId>
-      <scope>provided</scope>
       <exclusions>
         <exclusion>
           <artifactId>commons-logging</artifactId>
@@ -45,7 +45,6 @@
     <dependency>
       <groupId>org.apache.httpcomponents</groupId>
       <artifactId>httpmime</artifactId>
-      <scope>provided</scope>
     </dependency>
 
     <dependency>
@@ -81,6 +80,11 @@
     <dependency>
       <groupId>com.google.guava</groupId>
       <artifactId>guava</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.google.code.findbugs</groupId>
+      <artifactId>jsr305</artifactId>
+      <version>3.0.2</version>
     </dependency>
     <dependency>
       <groupId>org.projectlombok</groupId>
@@ -123,6 +127,12 @@
       <artifactId>assertj-guava</artifactId>
       <scope>test</scope>
     </dependency>
+    <!-- 测试中生成自签名证书，用于验证TLS证书校验行为 -->
+    <dependency>
+      <groupId>org.bouncycastle</groupId>
+      <artifactId>bcpkix-jdk18on</artifactId>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <groupId>org.dom4j</groupId>
       <artifactId>dom4j</artifactId>
@@ -149,6 +159,9 @@
     <dependency>
       <groupId>org.springframework.data</groupId>
       <artifactId>spring-data-redis</artifactId>
+      <version>${spring-data-redis.version}</version>
+      <optional>true</optional>
+      <scope>provided</scope>
     </dependency>
   </dependencies>
 

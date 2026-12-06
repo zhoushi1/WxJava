@@ -7,6 +7,7 @@ import com.github.binarywang.wxpay.exception.WxPayException;
 import com.github.binarywang.wxpay.service.PartnerTransferService;
 import com.github.binarywang.wxpay.service.WxPayService;
 import com.github.binarywang.wxpay.v3.util.RsaCryptoUtil;
+import me.chanjar.weixin.common.error.WxRuntimeException;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import jodd.util.StringUtil;
@@ -186,17 +187,17 @@ public class PartnerTransferServiceImpl implements PartnerTransferService {
    * 转账电子回单申请受理API
    * 接口说明
    * 适用对象：直连商户 服务商
-   * 文档详见: https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/pay/transfer/chapter4_1.shtml
-   * 请求URL：https://api.mch.weixin.qq.com/v3/transfer/bill-receipt
+   * 文档详见: https://pay.weixin.qq.com/doc/v3/merchant/4012716452
+   * 请求URL：https://api.mch.weixin.qq.com/v3/fund-app/mch-transfer/elecsign/out-bill-no
    * 请求方式：POST
    *
-   * @param request 商家批次单号
+   * @param request 商户转账单号
    * @return 返回数据 fund balance result
    * @throws WxPayException the wx pay exception
    */
   @Override
   public BillReceiptResult receiptBill(ReceiptBillRequest request) throws WxPayException {
-    String url = String.format("%s/v3/transfer/bill-receipt", this.payService.getPayBaseUrl());
+    String url = String.format("%s/v3/fund-app/mch-transfer/elecsign/out-bill-no", this.payService.getPayBaseUrl());
     String response = this.payService.postV3(url, GSON.toJson(request));
     return GSON.fromJson(response, BillReceiptResult.class);
   }
@@ -206,17 +207,18 @@ public class PartnerTransferServiceImpl implements PartnerTransferService {
    * 查询转账电子回单API
    * 接口说明
    * 适用对象：直连商户 服务商
-   * 文档详见: https://pay.weixin.qq.com/wiki/doc/apiv3/wxpay/pay/transfer/chapter4_2.shtml
-   * 请求URL：https://api.mch.weixin.qq.com/v3/transfer/bill-receipt/{out_batch_no}
+   * 文档详见: https://pay.weixin.qq.com/doc/v3/merchant/4012716436
+   * 请求URL：https://api.mch.weixin.qq.com/v3/fund-app/mch-transfer/elecsign/out-bill-no/{out_bill_no}
    * 请求方式：GET
    *
-   * @param outBatchNo 商家批次单号
+   * @param outBillNo 商户转账单号
    * @return 返回数据 fund balance result
    * @throws WxPayException the wx pay exception
    */
   @Override
-  public BillReceiptResult queryBillReceipt(String outBatchNo) throws WxPayException {
-    String url = String.format("%s/v3/transfer/bill-receipt/%s", this.payService.getPayBaseUrl(), outBatchNo);
+  public BillReceiptResult queryBillReceipt(String outBillNo) throws WxPayException {
+    String url = String.format("%s/v3/fund-app/mch-transfer/elecsign/out-bill-no/%s",
+      this.payService.getPayBaseUrl(), outBillNo);
     String response = this.payService.getV3(url);
     return GSON.fromJson(response, BillReceiptResult.class);
   }
@@ -314,16 +316,15 @@ public class PartnerTransferServiceImpl implements PartnerTransferService {
    * @param accountType 服务商账户类型
    * @param date        查询日期 2020-09-11
    * @return 返回数据 fund balance result
-   * @throws WxPayException the wx pay exception
+   * @throws WxRuntimeException 查询失败时抛出，具体原因参见 cause
    */
   @Override
   public FundBalanceResult spDayEndBalance(SpAccountTypeEnum accountType, String date) {
     try {
       return this.payService.getEcommerceService().spDayEndBalance(accountType, date);
-    } catch (Exception e) {
-      e.printStackTrace();
+    } catch (WxPayException e) {
+      throw new WxRuntimeException(e);
     }
-    return null;
   }
 
 
